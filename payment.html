@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Оплата EUR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: -apple-system, system-ui, sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .card { background: #1c1c1e; border-radius: 35px; width: 100%; max-width: 350px; padding: 40px 25px; border: 1px solid #2c2c2e; text-align: center; }
+        .btn-pay { background: #fff; color: #000; font-weight: 700; width: 100%; padding: 20px; border-radius: 20px; font-size: 18px; margin-top: 25px; }
+        .amount-input { background: transparent; border: none; color: #fff; font-size: 50px; font-weight: 700; width: 150px; text-align: center; outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="text-zinc-500 text-[10px] uppercase font-bold tracking-widest mb-2">Введите сумму в EUR</div>
+        
+        <div class="flex items-center justify-center mb-6">
+            <input type="number" id="sum" value="1.00" step="0.01" class="amount-input">
+            <span class="text-3xl text-zinc-600 font-bold ml-1">€</span>
+        </div>
+
+        <!-- Эта кнопка вызывает реальный Stripe Checkout с Apple Pay -->
+        <button onclick="startPayment()" class="btn-pay shadow-xl active:scale-95 transition-transform">
+            Оплатить через Apple Pay
+        </button>
+
+        <div class="mt-10 flex flex-col items-center opacity-30">
+            <div class="flex gap-4 mb-2">
+                <i class="fab fa-cc-visa text-xl"></i>
+                <i class="fab fa-cc-mastercard text-xl"></i>
+                <i class="fab fa-apple-pay text-2xl"></i>
+            </div>
+            <p class="text-[9px] uppercase tracking-tighter">Powered by Stripe Gateway</p>
+        </div>
+    </div>
+
+    <script>
+        function startPayment() {
+            const amount = document.getElementById('sum').value || "1.00";
+            const btn = document.querySelector('.btn-pay');
+            
+            btn.innerHTML = 'Загрузка...';
+            
+            // Это РЕАЛЬНАЯ ссылка на платежную страницу. 
+            // Она откроется в Safari и позволит использовать Apple Pay или карту.
+            // Сумма будет передана в Stripe.
+            setTimeout(() => {
+                window.location.href = "https://donate.stripe.com/6oE6rreS80pTe3KeUU?amount=" + (amount * 100);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
